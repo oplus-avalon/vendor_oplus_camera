@@ -129,6 +129,7 @@ vendor/lib64/bm4a73v08s12n62.bin
 vendor/lib64/libpnc_cl_program.bin
 
 
+odm/etc/init/init.camera_process.rc
 odm/etc/camera/model/license.lic
 odm/etc/camera/singleblur/license_release.license
 odm/etc/camera/license_release_fdc.lic
