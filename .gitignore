@@ -1,2 +1,7 @@
 __pycache__/
 *.py[cod]
+
+# Merged APKs are re-joined from split parts by vendorsetup.sh;
+# do not track the combined files (exceed GitHub file size limit).
+avalon/blobs/proprietary/system_ext/priv-app/OplusCamera/OplusCamera.apk
+avalon/blobs/proprietary/system_ext/priv-app/OppoGallery2/OppoGallery2.apk
