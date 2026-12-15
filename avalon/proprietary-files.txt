@@ -1,17 +1,34 @@
 ## All proprietary files from this list, unless pinned and noted otherwise,
-## are from OnePlus Nord 4 (CPH2661_16.0.5.1001(EX01)).
+## are from OnePlus Nord 4 (CPH2661_11.F.18_2180_202611132024).
 
 # Camera
 my_product/app/OplusCamera/OplusCamera.apk:system_ext/priv-app/OplusCamera/OplusCamera.apk;OVERRIDES=Camera2,GoogleCameraGo
-my_stock/priv-app/OppoGallery2/OppoGallery2.apk:system_ext/priv-app/OppoGallery2/OppoGallery2.apk
+my_stock/priv-app/OppoGallery2/OppoGallery2.apk:system_ext/priv-app/OppoGallery2/OppoGallery2.apk;OVERRIDES=Glimpse,Gallery2
+
+# AIUnit - from my_stock (OOS 17)
+my_stock/priv-app/AIUnit/AIUnit.apk:system_ext/priv-app/AIUnit/AIUnit.apk
+my_stock/priv-app/AIUnit/lib/arm64/libaiunit_framework_jni.so:system_ext/priv-app/AIUnit/lib/arm64/libaiunit_framework_jni.so;EXTRACT_ONLY
+my_stock/priv-app/AIUnit/lib/arm64/libaiunit_framework.so:system_ext/priv-app/AIUnit/lib/arm64/libaiunit_framework.so;EXTRACT_ONLY
+my_stock/priv-app/AIUnit/lib/arm64/libaiunit_sdk_core.so:system_ext/priv-app/AIUnit/lib/arm64/libaiunit_sdk_core.so;EXTRACT_ONLY
+my_stock/priv-app/AIUnit/lib/arm64/libcore_tokenizers.so:system_ext/priv-app/AIUnit/lib/arm64/libcore_tokenizers.so;EXTRACT_ONLY
+my_stock/priv-app/AIUnit/lib/arm64/libc++_shared.so:system_ext/priv-app/AIUnit/lib/arm64/libc++_shared.so;EXTRACT_ONLY
+my_stock/priv-app/AIUnit/lib/arm64/libc++.so:system_ext/priv-app/AIUnit/lib/arm64/libc++.so;EXTRACT_ONLY
+my_stock/priv-app/AIUnit/lib/arm64/libdatastore_shared_counter.so:system_ext/priv-app/AIUnit/lib/arm64/libdatastore_shared_counter.so;EXTRACT_ONLY
+my_stock/priv-app/AIUnit/lib/arm64/libdmabufheap.so:system_ext/priv-app/AIUnit/lib/arm64/libdmabufheap.so;EXTRACT_ONLY
+my_stock/priv-app/AIUnit/lib/arm64/libopencv_java4.so:system_ext/priv-app/AIUnit/lib/arm64/libopencv_java4.so;EXTRACT_ONLY
+
+# Private Safe / FileEncryption - from my_stock
+my_stock/app/FileEncryption/FileEncryption.apk:system_ext/priv-app/FileEncryption/FileEncryption.apk
+
+# QNN Runtime V73 - from odm (for Gallery AI editors)
+odm/lib64/libQnnHtp.so:system_ext/priv-app/OppoGallery2/lib/arm64/libQnnHtp.so;EXTRACT_ONLY
+odm/lib64/libQnnHtpPrepare.so:system_ext/priv-app/OppoGallery2/lib/arm64/libQnnHtpPrepare.so;EXTRACT_ONLY
+odm/lib64/libQnnHtpV73CalculatorStub.so:system_ext/priv-app/OppoGallery2/lib/arm64/libQnnHtpV73CalculatorStub.so;EXTRACT_ONLY
+odm/lib64/libQnnHtpV73Stub.so:system_ext/priv-app/OppoGallery2/lib/arm64/libQnnHtpV73Stub.so;EXTRACT_ONLY
+odm/lib64/libQnnSaver.so:system_ext/priv-app/OppoGallery2/lib/arm64/libQnnSaver.so;EXTRACT_ONLY
+odm/lib64/libQnnSystem.so:system_ext/priv-app/OppoGallery2/lib/arm64/libQnnSystem.so;EXTRACT_ONLY
 my_product/lib64/libAPSClient-cmd-jni.so:system_ext/lib64/libAPSClient-cmd-jni.so
 my_product/lib64/libAPSClient-jni.so:system_ext/lib64/libAPSClient-jni.so
-my_product/lib64/libAncFilter_jni.so:system_ext/lib64/libAncFilter_jni.so
-my_product/lib64/libAncHumBokeh-jni.so:system_ext/lib64/libAncHumBokeh-jni.so
-my_product/lib64/libAncHumanDoubleExposure-jni.so:system_ext/lib64/libAncHumanDoubleExposure-jni.so
-my_product/lib64/libAncHumanRetain-jni_v2.so:system_ext/lib64/libAncHumanRetain-jni_v2.so
-my_product/lib64/libAncHumanSegFigureFusion-jni.so:system_ext/lib64/libAncHumanSegFigureFusion-jni.so
-my_product/lib64/libAncHumanVideo-jni.so:system_ext/lib64/libAncHumanVideo-jni.so
 my_product/lib64/libApsFaceBeautyPreviewProductJni.so:system_ext/lib64/libApsFaceBeautyPreviewProductJni.so;FIX_SONAME
 my_product/lib64/libAvatarEngineRender.so:system_ext/lib64/libAvatarEngineRender.so
 my_product/lib64/libAvatarEngineRenderNative.so:system_ext/lib64/libAvatarEngineRenderNative.so
@@ -63,9 +80,18 @@ system_ext/lib64/libNativeWinBuffExchange.so
 system_ext/lib64/liboplusheifwriter.so
 system_ext/priv-app/OplusAppPlatform/OplusAppPlatform.apk
 
-my_product/lib64/libApsSuperEISPreviewJni.so:system_ext/lib64/libApsSuperEISPreviewJni.so
+my_product/lib64/libApsSuperEISPreviewJni.so:system_ext/lib64/libApsSuperEISPreviewJni.so;DISABLE_CHECKELF
 my_product/lib64/libMsEffectSdk.so:system_ext/lib64/libMsEffectSdk.so
-my_product/lib64/liblivephoto.frc.jni.so:system_ext/lib64/liblivephoto.frc.jni.so
+my_product/lib64/liblivephoto.frc.jni.so:system_ext/lib64/liblivephoto.frc.jni.so;DISABLE_CHECKELF
+
+# NEW AI Camera Libraries
+my_product/lib64/libAncFilter_jni.so:system_ext/lib64/libAncFilter_jni.so;DISABLE_CHECKELF
+my_product/lib64/libAncHumBokeh-jni.so:system_ext/lib64/libAncHumBokeh-jni.so;DISABLE_CHECKELF
+my_product/lib64/libAncHumanDoubleExposure-jni.so:system_ext/lib64/libAncHumanDoubleExposure-jni.so;DISABLE_CHECKELF
+my_product/lib64/libAncHumanRetain-jni_v2.so:system_ext/lib64/libAncHumanRetain-jni_v2.so;DISABLE_CHECKELF
+my_product/lib64/libAncHumanSegFigureFusion-jni.so:system_ext/lib64/libAncHumanSegFigureFusion-jni.so;DISABLE_CHECKELF
+my_product/lib64/libAncHumanVideo-jni.so:system_ext/lib64/libAncHumanVideo-jni.so;DISABLE_CHECKELF
+my_product/lib64/libHdrTransform-platform-jni.so:system_ext/lib64/libHdrTransform-platform-jni.so;DISABLE_CHECKELF
 
 system/lib64/vendor.oplus.hardware.cameraextension@1.0.so
 system_ext/lib64/libbsproxy.so
