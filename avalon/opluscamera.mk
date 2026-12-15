@@ -21,6 +21,17 @@ PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/sysconfig/hiddenapi-package-oplus-whitelist.xml:$(TARGET_COPY_OUT_SYSTEM)/etc/sysconfig/hiddenapi-package-oplus-whitelist.xml
 
 # Properties
+# AIUnit sends ro.build.version.ota with its cloud requests. Unset, the AI
+# editor's eraser and recompose get empty results. Use the stock build the
+# gallery and AIUnit come from.
+PRODUCT_SYSTEM_EXT_PROPERTIES += \
+    ro.build.version.ota=CPH2661_11.F.18_2180_202611132024
+
+# The build caps ro.product.first_api_level at 32; the gallery reads this
+# instead to show its AI editors. Keep it at PRODUCT_SHIPPING_API_LEVEL.
+PRODUCT_SYSTEM_EXT_PROPERTIES += \
+    ro.oplus.first_api_level=36
+
 PRODUCT_PRODUCT_PROPERTIES += \
     persist.vendor.camera.privapp.list=com.oplus.camera \
     ro.com.google.lens.oem_camera_package=com.oplus.camera \
