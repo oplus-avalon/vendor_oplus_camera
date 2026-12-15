@@ -1,0 +1,11 @@
+# AIUnit / FileEncryption / OplusSafePermissions vendor-side policy for the
+# platform_app domain. Mirrors Paul's vendor/platform_app.te.
+
+# Gallery/AIUnit reads stock Oplus camera/gallery properties while resolving
+# cloud editor support and market-specific feature flags.
+get_prop(platform_app, vendor_camera_prop)
+
+# AIUnit/Gallery AI editor initializes stock Qualcomm/Oplus DSP models through FastRPC.
+dontaudit platform_app adsprpcd_file:file read;
+allow platform_app vendor_qdsp_device:chr_file { ioctl open read };
+allow platform_app vendor_file:dir watch;

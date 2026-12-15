@@ -1,0 +1,12 @@
+# Gallery's Adreno driver uses QSPM. Match the existing Qualcomm platform_app
+# client policy for the new platform_app_36 domain.
+hal_client_domain(platform_app_36, vendor_hal_qspmhal)
+
+# Gallery/AIUnit reads stock Oplus camera/gallery properties while resolving
+# cloud editor support and market-specific feature flags.
+get_prop(platform_app_36, vendor_camera_prop)
+
+# Gallery AI editor initializes stock Qualcomm/Oplus DSP models through FastRPC.
+dontaudit platform_app_36 adsprpcd_file:file read;
+allow platform_app_36 vendor_qdsp_device:chr_file { ioctl open read };
+allow platform_app_36 vendor_file:dir watch;
