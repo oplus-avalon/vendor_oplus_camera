@@ -1,0 +1,31 @@
+# AIUnit / FileEncryption / OplusSafePermissions run as platform-signed
+# priv-apps under the default platform_app domain (no seapp_contexts entry
+# overrides them to platform_app_36). Grant the same baseline access Paul's
+# tree gives platform_app for gallery-style apps.
+
+# AIUnit extracts downloaded editor plugins into its app data directory and
+# loads their JNI libraries from there.
+allow platform_app app_data_file:file { r_file_perms execute };
+auditallow platform_app app_data_file:file execute;
+
+# Gallery/AIUnit reads stock Oplus camera/gallery properties while resolving
+# cloud editor support and market-specific feature flags.
+get_prop(platform_app, vendor_camera_prop)
+
+# AIUnit/Gallery AI editor initializes stock Qualcomm/Oplus DSP models through FastRPC.
+dontaudit platform_app adsprpcd_file:file read;
+allow platform_app vendor_qdsp_device:chr_file { ioctl open read };
+allow platform_app vendor_file:dir watch;
+
+# Load QNN runtime libs (same_process_hal_file) and read selinuxfs.
+allow platform_app same_process_hal_file:file { getattr open read map };
+allow platform_app selinuxfs:file { getattr open read };
+
+# Oplus access control and security permission services (SafePermissions app).
+allow platform_app oplus_accesscontrol_service:service_manager find;
+allow platform_app security_permission_service:service_manager find;
+
+set_prop(platform_app, oplus_systemclearservice_prop)
+
+# Gallery/editor stock code checks Oplus touch/display properties.
+get_prop(platform_app, system_oplus_touch_prop)

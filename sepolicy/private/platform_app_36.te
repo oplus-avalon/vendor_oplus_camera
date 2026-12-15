@@ -1,6 +1,26 @@
 # OnePlus Gallery runs in platform_app_36 and queries Horae thermal state.
 binder_call(platform_app_36, horae)
 
+# Gallery AI editor extracts plugins into its app data dir and loads their JNI.
+allow platform_app_36 app_data_file:file { r_file_perms execute };
+auditallow platform_app_36 app_data_file:file execute;
+
+# Gallery/QNN loads stock Qualcomm/Oplus DSP models through FastRPC.
+dontaudit platform_app_36 adsprpcd_file:file read;
+allow platform_app_36 vendor_qdsp_device:chr_file { ioctl open read };
+allow platform_app_36 vendor_file:dir watch;
+
+# Gallery loads QNN runtime libs (same_process_hal_file) and reads selinuxfs.
+allow platform_app_36 same_process_hal_file:file { getattr open read map };
+allow platform_app_36 selinuxfs:file { getattr open read };
+
+# Gallery/editor talks to Oplus access control and security permission services.
+allow platform_app_36 oplus_accesscontrol_service:service_manager find;
+allow platform_app_36 security_permission_service:service_manager find;
+
+# Gallery/editor checks Oplus touch/display properties.
+get_prop(platform_app_36, system_oplus_touch_prop)
+
 # Gallery receives an already-open quick-thumbnail FD from the camera provider.
 # Permit reading that FD without granting access to the camera's data directory.
 allow platform_app_36 opluscamera_app_data_file:file read;
