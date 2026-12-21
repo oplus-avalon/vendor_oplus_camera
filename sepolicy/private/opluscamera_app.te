@@ -67,3 +67,7 @@ dontaudit opluscamera_app default_android_service:service_manager find;
 
 # cameraserver sets scheduling policy of camera binder/capture threads.
 allow cameraserver opluscamera_app:process setsched;
+
+# Gallery decodes thumbnails from descriptors shared by Camera's FileProvider.
+# Keep path traversal and open restricted to the provider.
+allow platform_app opluscamera_app_data_file:file { getattr read map };
