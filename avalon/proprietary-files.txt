@@ -20,6 +20,29 @@ my_stock/priv-app/AIUnit/lib/arm64/libopencv_java4.so:system_ext/priv-app/AIUnit
 # Private Safe / FileEncryption - from my_stock
 my_stock/app/FileEncryption/FileEncryption.apk:system_ext/priv-app/FileEncryption/FileEncryption.apk
 
+# AONService - from my_product (OOS 17)
+my_product/app/AONService/AONService.apk:system_ext/priv-app/AONService/AONService.apk
+my_product/app/AONService/lib/arm64/libNoTopK.so:system_ext/priv-app/AONService/lib/arm64/libNoTopK.so;EXTRACT_ONLY
+my_product/app/AONService/lib/arm64/libPOSTPROCESS.so:system_ext/priv-app/AONService/lib/arm64/libPOSTPROCESS.so;EXTRACT_ONLY
+my_product/app/AONService/lib/arm64/libQnnHtp.so:system_ext/priv-app/AONService/lib/arm64/libQnnHtp.so;EXTRACT_ONLY
+my_product/app/AONService/lib/arm64/libQnnHtpPrepare.so:system_ext/priv-app/AONService/lib/arm64/libQnnHtpPrepare.so;EXTRACT_ONLY
+my_product/app/AONService/lib/arm64/libQnnHtpV73Skel.so:system_ext/priv-app/AONService/lib/arm64/libQnnHtpV73Skel.so;EXTRACT_ONLY
+my_product/app/AONService/lib/arm64/libQnnHtpV73Stub.so:system_ext/priv-app/AONService/lib/arm64/libQnnHtpV73Stub.so;EXTRACT_ONLY
+my_product/app/AONService/lib/arm64/libQnnSystem.so:system_ext/priv-app/AONService/lib/arm64/libQnnSystem.so;EXTRACT_ONLY
+my_product/app/AONService/lib/arm64/libROTATE90PAD.so:system_ext/priv-app/AONService/lib/arm64/libROTATE90PAD.so;EXTRACT_ONLY
+my_product/app/AONService/lib/arm64/libaiboost.so:system_ext/priv-app/AONService/lib/arm64/libaiboost.so;EXTRACT_ONLY
+my_product/app/AONService/lib/arm64/libaiboost_jni.so:system_ext/priv-app/AONService/lib/arm64/libaiboost_jni.so;EXTRACT_ONLY
+my_product/app/AONService/lib/arm64/libaiboost_qnn_external_delegate.so:system_ext/priv-app/AONService/lib/arm64/libaiboost_qnn_external_delegate.so;EXTRACT_ONLY
+my_product/app/AONService/lib/arm64/libbitmapUtil.so:system_ext/priv-app/AONService/lib/arm64/libbitmapUtil.so;EXTRACT_ONLY
+my_product/app/AONService/lib/arm64/libfde.so:system_ext/priv-app/AONService/lib/arm64/libfde.so;EXTRACT_ONLY
+my_product/app/AONService/lib/arm64/libmemoryhelper.so:system_ext/priv-app/AONService/lib/arm64/libmemoryhelper.so;EXTRACT_ONLY
+
+# StdID - from my_stock (OOS 17)
+system_ext/priv-app/StdID/StdID/StdID.apk:system_ext/priv-app/StdID/StdID.apk
+
+# OpenCapabilityService - from my_stock (OOS 17)
+my_stock/app/OpenCapabilityService/OpenCapabilityService.apk:system_ext/app/OpenCapabilityService/OpenCapabilityService.apk
+
 # QNN Runtime V73 - from odm (for Gallery AI editors)
 odm/lib64/libQnnHtp.so:system_ext/priv-app/OppoGallery2/lib/arm64/libQnnHtp.so;EXTRACT_ONLY
 odm/lib64/libQnnHtpPrepare.so:system_ext/priv-app/OppoGallery2/lib/arm64/libQnnHtpPrepare.so;EXTRACT_ONLY

@@ -967,6 +967,101 @@ def blob_fixup_aiunit_settings_category(ctx, file, file_path, *args, tmp_dir=Non
     manifest.write_text(data.replace(old, new), encoding='utf-8')
 
 
+def blob_fixup_apktool_unpack_src(ctx, file, file_path, *args, tmp_dir=None, **kwargs):
+    if tmp_dir is None:
+        return
+    run_cmd([
+        java_path,
+        '-Xmx8g',
+        '-jar',
+        apktool_path,
+        'd',
+        file_path,
+        '-o',
+        tmp_dir,
+        '-f',
+        '--no-res',
+    ])
+
+
+def blob_fixup_stdid_receiver_flags(ctx, file, file_path, *args, tmp_dir=None, **kwargs):
+    # A14+ requires RECEIVER_EXPORTED / RECEIVER_NOT_EXPORTED.
+    if tmp_dir is None:
+        return
+
+    smali = Path(tmp_dir) / 'smali/com/oplus/stdid/AppApplication.smali'
+    if not smali.exists():
+        return
+
+    data = smali.read_text(encoding='utf-8', errors='ignore')
+    # Inject NOT_EXPORTED flag at registerReceiver call
+    old = '    invoke-virtual/range {v0 .. v5}, Landroid/content/Context;->registerReceiver('
+    if old not in data:
+        return
+    new = (
+        '    const/4 v6, 0x4\n'
+        '    or-int/lit8 v0, v0, v6\n'
+        '    ' + old
+    )
+    fixed = data.replace(old, new, 1)
+    if fixed != data:
+        smali.write_text(fixed, encoding='utf-8')
+
+
+def blob_fixup_aon_disable_ezpay_settings(ctx, file, file_path, *args, tmp_dir=None, **kwargs):
+    # Keep AON camera AI; strip EZ Pay Settings injection.
+    if tmp_dir is None:
+        return
+
+    candidates = [
+        Path(tmp_dir) / 'AndroidManifest.xml',
+        Path(tmp_dir) / 'original' / 'AndroidManifest.xml',
+    ]
+    target = None
+    for c in candidates:
+        if c.exists() and c.stat().st_size > 0:
+            head = c.read_bytes()[:4]
+            if head[:2] == b'\x03\x00' or head == b'\x03\x00\x08\x00' or head[0] != ord('<'):
+                target = c
+                break
+    if target is None:
+        manifest = Path(tmp_dir) / 'AndroidManifest.xml'
+        if manifest.exists():
+            data = manifest.read_text(encoding='utf-8', errors='ignore')
+            data = data.replace(
+                '<action android:name="com.android.settings.MANUFACTURER_APPLICATION_SETTING"/>',
+                '',
+            )
+            data = re.sub(
+                r'<provider\b[^>]*IntelligentSearchIndexableProvider[\s\S]*?</provider>',
+                '',
+                data,
+                count=1,
+            )
+            if data != manifest.read_text(encoding='utf-8', errors='ignore'):
+                manifest.write_text(data, encoding='utf-8')
+        return
+
+    try:
+        import pyaxml
+    except ImportError:
+        return
+
+    axml = pyaxml.AXML.from_axml(target.read_bytes())
+    root = axml.to_xml()
+    NS = '{http://schemas.android.com/apk/res/android}'
+    app = next(e for e in root.iter() if e.tag.split('}')[-1] == 'application')
+    for prov in list(app):
+        if prov.tag.split('}')[[-1]] != 'provider':
+            continue
+        name = prov.attrib.get(NS + 'name', '')
+        if 'IntelligentSearchIndexableProvider' in name:
+            app.remove(prov)
+    new = pyaxml.AXML()
+    new.from_xml(root)
+    target.write_bytes(new.pack())
+
+
 # ---------------------------------------------------------------------------
 # FileEncryption / Private Safe fixups
 # ---------------------------------------------------------------------------
@@ -1213,6 +1308,20 @@ blob_fixups: blob_fixups_user_type = {
     'system_ext/priv-app/AIUnit/AIUnit.apk': blob_fixup()
         .call(blob_fixup_apktool_unpack_manifest)
         .call(blob_fixup_aiunit_settings_category)
+        .call(blob_fixup_apktool_pack)
+        .stripzip(),
+    'system_ext/priv-app/AONService/AONService.apk': blob_fixup()
+        .call(blob_fixup_apktool_unpack_src)
+        .call(blob_fixup_aon_disable_ezpay_settings)
+        .call(blob_fixup_apktool_pack)
+        .stripzip(),
+    'system_ext/priv-app/StdID/StdID/StdID.apk': blob_fixup()
+        .call(blob_fixup_apktool_unpack_src)
+        .call(blob_fixup_stdid_receiver_flags)
+        .call(blob_fixup_apktool_pack)
+        .stripzip(),
+    'system_ext/app/OpenCapabilityService/OpenCapabilityService.apk': blob_fixup()
+        .call(blob_fixup_apktool_unpack_src)
         .call(blob_fixup_apktool_pack)
         .stripzip(),
     'system_ext/priv-app/FileEncryption/FileEncryption.apk': blob_fixup()
