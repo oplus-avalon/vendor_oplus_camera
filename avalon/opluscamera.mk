@@ -23,6 +23,12 @@ PRODUCT_PACKAGES += \
     libdmabufheap_aiunit_app_lib \
     libopencv_java4_aiunit_app_lib
 
+# Overlays
+PRODUCT_PACKAGES += \
+    aon.frameworkres.overlay.product \
+    OplusAiConfigOverlayCommon \
+    OplusCameraBigBallConfigOverlay
+
 # Framework
 # PRODUCT_BOOT_JARS += \
 #    oplus-framework

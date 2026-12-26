@@ -25,6 +25,7 @@ from pathlib import Path
 import glob
 import re
 import shutil
+import sys
 
 
 def lib_fixup_system_ext_suffix(lib: str, partition: str, *args, **kwargs):
@@ -1353,6 +1354,40 @@ module = ExtractUtilsModule(
     namespace_imports=namespace_imports,
 )
 
+# extract-utils has no rule for overlay APKs, copy them from the dump.
+OVERLAY_SOURCES = (
+    'my_product/overlay/aon.frameworkres.overlay.product.apk',
+    'my_product/overlay/OplusAiConfigOverlayCommon/OplusAiConfigOverlayCommon.apk',
+    'my_product/overlay/OplusCameraBigBallConfigOverlay/OplusCameraBigBallConfigOverlay.apk',
+)
+
+
+def extract_overlays():
+    src_root = None
+    for arg in sys.argv[1:]:
+        if not arg.startswith('-') and Path(arg).is_dir():
+            src_root = Path(arg)
+    if src_root is None:
+        print('overlays: no dump directory on the command line, skipped')
+        return False
+
+    out = Path(__file__).resolve().parent / 'overlays'
+    ok = True
+    for rel in OVERLAY_SOURCES:
+        src = src_root / rel
+        dst = out / Path(rel).relative_to('my_product/overlay')
+        if not src.is_file():
+            print(f'overlays: {rel} not found in dump, skipped')
+            ok = False
+            continue
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(src, dst)
+        print(f'overlays: extracted {rel}')
+    return ok
+
+
 if __name__ == '__main__':
     utils = ExtractUtils.device(module)
     utils.run()
+
+    extract_overlays()
